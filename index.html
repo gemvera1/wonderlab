@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WonderLab Grade 3 Science Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <script>(function(){try{var t=localStorage.getItem("wonderlab_theme");if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dusk":"light";var d=document.documentElement;if(t!=="light")d.setAttribute("data-theme",t);if(t==="dusk"||t==="midnight")d.setAttribute("data-mode","dark");}catch(e){}})();</script>
+</head>
+<body class="min-h-screen flex flex-col text-lg">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left focus:outline-none">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl font-bold tracking-tight text-indigo-600 leading-tight">WonderLab</div>
+          <div class="text-base text-slate-600 font-medium">Grade 3 Science Explorer</div>
+        </div>
+      </button>
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center gap-2.5 bg-white border border-slate-200 rounded-xl px-4 py-2.5 card-shadow">
+          <span id="levelBadge" class="px-3 py-1 rounded-md bg-amber-100 text-amber-800 text-base font-bold">L1</span>
+          <div class="min-w-[135px] sm:min-w-[165px]">
+            <div class="flex items-center justify-between text-sm font-semibold text-slate-700 mb-1">
+              <span id="levelTitle">Curious Kid</span><span id="xpText">0 XP</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="xpBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <button id="badgesPillBtn" type="button" class="flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-base font-semibold text-slate-700 card-shadow transition" title="View Badges & Review Schedule">
+          <span class="text-amber-500">🏆</span><span id="badgesCountText">0/7</span>
+        </button>
+        <button id="streakPill" type="button" class="flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-base font-semibold text-slate-700 card-shadow transition" title="Daily streak">
+          <span>🔥</span><span id="streakText">0</span>
+        </button>
+        <div class="relative">
+          <button id="themeBtn" type="button" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 text-lg transition" aria-label="Change colour theme" aria-haspopup="true" aria-expanded="false" title="Change colour theme"><span>🎨</span></button>
+          <div id="themeMenu" class="hidden absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-xl card-shadow p-2 z-40" role="menu"></div>
+        </div>
+        <button id="soundToggleBtn" type="button" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 text-lg transition" aria-label="Toggle Sound Feedback" title="Toggle Sound Feedback">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3.5 pt-1 flex items-center gap-2.5 overflow-x-auto">
+      <button data-nav="units" class="nav-pill px-4 py-2.5 rounded-lg text-base font-semibold flex items-center gap-1.5 shrink-0 transition bg-blue-600 text-white"><span>🏠</span><span>All Units</span></button>
+      <button data-nav="lab" class="nav-pill px-4 py-2.5 rounded-lg text-base font-semibold flex items-center gap-1.5 shrink-0 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"><span>🧪</span><span>Active Unit Lab</span></button>
+      <button data-nav="coach" class="nav-pill px-4 py-2.5 rounded-lg text-base font-semibold flex items-center gap-1.5 shrink-0 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"><span>✏️</span><span>Book Practice &amp; Spelling Coach</span></button>
+      <button data-nav="ch1quiz" class="nav-pill px-4 py-2.5 rounded-lg text-base font-semibold flex items-center gap-1.5 shrink-0 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"><span>📋</span><span>Practice Quiz</span></button>
+      <button data-nav="lightning" class="nav-pill px-4 py-2.5 rounded-lg text-base font-semibold flex items-center gap-1.5 shrink-0 transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"><span>⚡</span><span>Mixed Lightning Quiz</span></button>
+    </div>
+  </header>
+
+  <div id="statusBanner" aria-live="polite" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3.5 flex items-center justify-between gap-3 text-base sm:text-lg text-indigo-950">
+      <span id="statusBannerText"></span>
+      <button id="dismissBannerBtn" type="button" class="text-indigo-700 hover:text-indigo-950 font-semibold px-3 py-1 rounded">Close</button>
+    </div>
+  </div>
+
+  <main id="appContainer" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-lg"></main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-base text-slate-600">
+      <span>WonderLab Grade 3 Science Explorer • Units 1–7 (Chapters 1–15) • Experiments, Full Lessons, Games &amp; Quizzes</span>
+      <button id="resetProgressBtn" type="button" class="text-slate-600 hover:text-rose-600 font-medium underline">Reset Saved Progress</button>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/curriculum.js"></script>
+  <script src="./js/labdata.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/juice.js"></script>
+  <script src="./js/inquiry.js"></script>
+  <script src="./js/learn.js"></script>
+  <script src="./js/extras1.js"></script>
+  <script src="./js/extras2.js"></script>
+  <script src="./js/explore.js"></script>
+  <script src="./js/tasks.js"></script>
+  <script src="./js/tasks2.js"></script>
+  <script src="./js/taskdata1.js"></script>
+  <script src="./js/taskdata2.js"></script>
+  <script src="./js/taskdata3.js"></script>
+  <script src="./js/taskdata4.js"></script>
+  <script src="./js/games.js"></script>
+  <script src="./js/quiz.js"></script>
+  <script src="./js/newdata.js"></script>
+  <script src="./js/ui/nav.js"></script>
+  <script src="./js/ui/garden.js"></script>
+  <script src="./js/ui/poem.js"></script>
+  <script src="./js/ui/manager.js"></script>
+  <script src="./js/theme.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
