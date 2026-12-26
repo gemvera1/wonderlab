@@ -16,7 +16,7 @@ function loadState() {
 }
 
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  try { window.recordMissionProgress?.('science', STORAGE_KEY, state); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 /* Daily streak: +1 for each consecutive day the app is opened. */
